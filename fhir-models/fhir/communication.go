@@ -21,44 +21,55 @@ import "encoding/json"
 
 // Communication is documented here http://hl7.org/fhir/StructureDefinition/Communication
 type Communication struct {
-	Id                    *string                `bson:"id,omitempty" json:"id,omitempty"`
-	Meta                  *Meta                  `bson:"meta,omitempty" json:"meta,omitempty"`
-	ImplicitRules         *string                `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
-	Language              *string                `bson:"language,omitempty" json:"language,omitempty"`
-	Text                  *Narrative             `bson:"text,omitempty" json:"text,omitempty"`
-	Extension             []Extension            `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension     []Extension            `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Identifier            []Identifier           `bson:"identifier,omitempty" json:"identifier,omitempty"`
-	InstantiatesCanonical []string               `bson:"instantiatesCanonical,omitempty" json:"instantiatesCanonical,omitempty"`
-	InstantiatesUri       []string               `bson:"instantiatesUri,omitempty" json:"instantiatesUri,omitempty"`
-	BasedOn               []Reference            `bson:"basedOn,omitempty" json:"basedOn,omitempty"`
-	PartOf                []Reference            `bson:"partOf,omitempty" json:"partOf,omitempty"`
-	InResponseTo          []Reference            `bson:"inResponseTo,omitempty" json:"inResponseTo,omitempty"`
-	Status                EventStatus            `bson:"status" json:"status"`
-	StatusReason          *CodeableConcept       `bson:"statusReason,omitempty" json:"statusReason,omitempty"`
-	Category              []CodeableConcept      `bson:"category,omitempty" json:"category,omitempty"`
-	Priority              *RequestPriority       `bson:"priority,omitempty" json:"priority,omitempty"`
-	Medium                []CodeableConcept      `bson:"medium,omitempty" json:"medium,omitempty"`
-	Subject               *Reference             `bson:"subject,omitempty" json:"subject,omitempty"`
-	Topic                 *CodeableConcept       `bson:"topic,omitempty" json:"topic,omitempty"`
-	About                 []Reference            `bson:"about,omitempty" json:"about,omitempty"`
-	Encounter             *Reference             `bson:"encounter,omitempty" json:"encounter,omitempty"`
-	Sent                  *string                `bson:"sent,omitempty" json:"sent,omitempty"`
-	Received              *string                `bson:"received,omitempty" json:"received,omitempty"`
-	Recipient             []Reference            `bson:"recipient,omitempty" json:"recipient,omitempty"`
-	Sender                *Reference             `bson:"sender,omitempty" json:"sender,omitempty"`
-	ReasonCode            []CodeableConcept      `bson:"reasonCode,omitempty" json:"reasonCode,omitempty"`
-	ReasonReference       []Reference            `bson:"reasonReference,omitempty" json:"reasonReference,omitempty"`
-	Payload               []CommunicationPayload `bson:"payload,omitempty" json:"payload,omitempty"`
-	Note                  []Annotation           `bson:"note,omitempty" json:"note,omitempty"`
+	Id                           *string                `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement                    *PrimitiveElement      `bson:"_id,omitempty" json:"_id,omitempty"`
+	Meta                         *Meta                  `bson:"meta,omitempty" json:"meta,omitempty"`
+	ImplicitRules                *string                `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
+	ImplicitRulesElement         *PrimitiveElement      `bson:"_implicitRules,omitempty" json:"_implicitRules,omitempty"`
+	Language                     *string                `bson:"language,omitempty" json:"language,omitempty"`
+	LanguageElement              *PrimitiveElement      `bson:"_language,omitempty" json:"_language,omitempty"`
+	Text                         *Narrative             `bson:"text,omitempty" json:"text,omitempty"`
+	Extension                    []Extension            `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension            []Extension            `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Identifier                   []Identifier           `bson:"identifier,omitempty" json:"identifier,omitempty"`
+	InstantiatesCanonical        []string               `bson:"instantiatesCanonical,omitempty" json:"instantiatesCanonical,omitempty"`
+	InstantiatesCanonicalElement []*PrimitiveElement    `bson:"_instantiatesCanonical,omitempty" json:"_instantiatesCanonical,omitempty"`
+	InstantiatesUri              []string               `bson:"instantiatesUri,omitempty" json:"instantiatesUri,omitempty"`
+	InstantiatesUriElement       []*PrimitiveElement    `bson:"_instantiatesUri,omitempty" json:"_instantiatesUri,omitempty"`
+	BasedOn                      []Reference            `bson:"basedOn,omitempty" json:"basedOn,omitempty"`
+	PartOf                       []Reference            `bson:"partOf,omitempty" json:"partOf,omitempty"`
+	InResponseTo                 []Reference            `bson:"inResponseTo,omitempty" json:"inResponseTo,omitempty"`
+	Status                       EventStatus            `bson:"status" json:"status"`
+	StatusElement                *PrimitiveElement      `bson:"_status,omitempty" json:"_status,omitempty"`
+	StatusReason                 *CodeableConcept       `bson:"statusReason,omitempty" json:"statusReason,omitempty"`
+	Category                     []CodeableConcept      `bson:"category,omitempty" json:"category,omitempty"`
+	Priority                     *RequestPriority       `bson:"priority,omitempty" json:"priority,omitempty"`
+	PriorityElement              *PrimitiveElement      `bson:"_priority,omitempty" json:"_priority,omitempty"`
+	Medium                       []CodeableConcept      `bson:"medium,omitempty" json:"medium,omitempty"`
+	Subject                      *Reference             `bson:"subject,omitempty" json:"subject,omitempty"`
+	Topic                        *CodeableConcept       `bson:"topic,omitempty" json:"topic,omitempty"`
+	About                        []Reference            `bson:"about,omitempty" json:"about,omitempty"`
+	Encounter                    *Reference             `bson:"encounter,omitempty" json:"encounter,omitempty"`
+	Sent                         *string                `bson:"sent,omitempty" json:"sent,omitempty"`
+	SentElement                  *PrimitiveElement      `bson:"_sent,omitempty" json:"_sent,omitempty"`
+	Received                     *string                `bson:"received,omitempty" json:"received,omitempty"`
+	ReceivedElement              *PrimitiveElement      `bson:"_received,omitempty" json:"_received,omitempty"`
+	Recipient                    []Reference            `bson:"recipient,omitempty" json:"recipient,omitempty"`
+	Sender                       *Reference             `bson:"sender,omitempty" json:"sender,omitempty"`
+	ReasonCode                   []CodeableConcept      `bson:"reasonCode,omitempty" json:"reasonCode,omitempty"`
+	ReasonReference              []Reference            `bson:"reasonReference,omitempty" json:"reasonReference,omitempty"`
+	Payload                      []CommunicationPayload `bson:"payload,omitempty" json:"payload,omitempty"`
+	Note                         []Annotation           `bson:"note,omitempty" json:"note,omitempty"`
 }
 type CommunicationPayload struct {
-	Id                *string     `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	ContentString     string      `bson:"contentString" json:"contentString"`
-	ContentAttachment Attachment  `bson:"contentAttachment" json:"contentAttachment"`
-	ContentReference  Reference   `bson:"contentReference" json:"contentReference"`
+	Id                   *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement            *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension            []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension    []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	ContentString        *string           `bson:"contentString,omitempty" json:"contentString,omitempty"`
+	ContentStringElement *PrimitiveElement `bson:"_contentString,omitempty" json:"_contentString,omitempty"`
+	ContentAttachment    *Attachment       `bson:"contentAttachment,omitempty" json:"contentAttachment,omitempty"`
+	ContentReference     *Reference        `bson:"contentReference,omitempty" json:"contentReference,omitempty"`
 }
 type OtherCommunication Communication
 

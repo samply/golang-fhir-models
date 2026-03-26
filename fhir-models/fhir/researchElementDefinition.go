@@ -22,35 +22,55 @@ import "encoding/json"
 // ResearchElementDefinition is documented here http://hl7.org/fhir/StructureDefinition/ResearchElementDefinition
 type ResearchElementDefinition struct {
 	Id                     *string                                   `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement              *PrimitiveElement                         `bson:"_id,omitempty" json:"_id,omitempty"`
 	Meta                   *Meta                                     `bson:"meta,omitempty" json:"meta,omitempty"`
 	ImplicitRules          *string                                   `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
+	ImplicitRulesElement   *PrimitiveElement                         `bson:"_implicitRules,omitempty" json:"_implicitRules,omitempty"`
 	Language               *string                                   `bson:"language,omitempty" json:"language,omitempty"`
+	LanguageElement        *PrimitiveElement                         `bson:"_language,omitempty" json:"_language,omitempty"`
 	Text                   *Narrative                                `bson:"text,omitempty" json:"text,omitempty"`
 	Extension              []Extension                               `bson:"extension,omitempty" json:"extension,omitempty"`
 	ModifierExtension      []Extension                               `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
 	Url                    *string                                   `bson:"url,omitempty" json:"url,omitempty"`
+	UrlElement             *PrimitiveElement                         `bson:"_url,omitempty" json:"_url,omitempty"`
 	Identifier             []Identifier                              `bson:"identifier,omitempty" json:"identifier,omitempty"`
 	Version                *string                                   `bson:"version,omitempty" json:"version,omitempty"`
+	VersionElement         *PrimitiveElement                         `bson:"_version,omitempty" json:"_version,omitempty"`
 	Name                   *string                                   `bson:"name,omitempty" json:"name,omitempty"`
+	NameElement            *PrimitiveElement                         `bson:"_name,omitempty" json:"_name,omitempty"`
 	Title                  *string                                   `bson:"title,omitempty" json:"title,omitempty"`
+	TitleElement           *PrimitiveElement                         `bson:"_title,omitempty" json:"_title,omitempty"`
 	ShortTitle             *string                                   `bson:"shortTitle,omitempty" json:"shortTitle,omitempty"`
+	ShortTitleElement      *PrimitiveElement                         `bson:"_shortTitle,omitempty" json:"_shortTitle,omitempty"`
 	Subtitle               *string                                   `bson:"subtitle,omitempty" json:"subtitle,omitempty"`
+	SubtitleElement        *PrimitiveElement                         `bson:"_subtitle,omitempty" json:"_subtitle,omitempty"`
 	Status                 PublicationStatus                         `bson:"status" json:"status"`
+	StatusElement          *PrimitiveElement                         `bson:"_status,omitempty" json:"_status,omitempty"`
 	Experimental           *bool                                     `bson:"experimental,omitempty" json:"experimental,omitempty"`
+	ExperimentalElement    *PrimitiveElement                         `bson:"_experimental,omitempty" json:"_experimental,omitempty"`
 	SubjectCodeableConcept *CodeableConcept                          `bson:"subjectCodeableConcept,omitempty" json:"subjectCodeableConcept,omitempty"`
 	SubjectReference       *Reference                                `bson:"subjectReference,omitempty" json:"subjectReference,omitempty"`
 	Date                   *string                                   `bson:"date,omitempty" json:"date,omitempty"`
+	DateElement            *PrimitiveElement                         `bson:"_date,omitempty" json:"_date,omitempty"`
 	Publisher              *string                                   `bson:"publisher,omitempty" json:"publisher,omitempty"`
+	PublisherElement       *PrimitiveElement                         `bson:"_publisher,omitempty" json:"_publisher,omitempty"`
 	Contact                []ContactDetail                           `bson:"contact,omitempty" json:"contact,omitempty"`
 	Description            *string                                   `bson:"description,omitempty" json:"description,omitempty"`
+	DescriptionElement     *PrimitiveElement                         `bson:"_description,omitempty" json:"_description,omitempty"`
 	Comment                []string                                  `bson:"comment,omitempty" json:"comment,omitempty"`
+	CommentElement         []*PrimitiveElement                       `bson:"_comment,omitempty" json:"_comment,omitempty"`
 	UseContext             []UsageContext                            `bson:"useContext,omitempty" json:"useContext,omitempty"`
 	Jurisdiction           []CodeableConcept                         `bson:"jurisdiction,omitempty" json:"jurisdiction,omitempty"`
 	Purpose                *string                                   `bson:"purpose,omitempty" json:"purpose,omitempty"`
+	PurposeElement         *PrimitiveElement                         `bson:"_purpose,omitempty" json:"_purpose,omitempty"`
 	Usage                  *string                                   `bson:"usage,omitempty" json:"usage,omitempty"`
+	UsageElement           *PrimitiveElement                         `bson:"_usage,omitempty" json:"_usage,omitempty"`
 	Copyright              *string                                   `bson:"copyright,omitempty" json:"copyright,omitempty"`
+	CopyrightElement       *PrimitiveElement                         `bson:"_copyright,omitempty" json:"_copyright,omitempty"`
 	ApprovalDate           *string                                   `bson:"approvalDate,omitempty" json:"approvalDate,omitempty"`
+	ApprovalDateElement    *PrimitiveElement                         `bson:"_approvalDate,omitempty" json:"_approvalDate,omitempty"`
 	LastReviewDate         *string                                   `bson:"lastReviewDate,omitempty" json:"lastReviewDate,omitempty"`
+	LastReviewDateElement  *PrimitiveElement                         `bson:"_lastReviewDate,omitempty" json:"_lastReviewDate,omitempty"`
 	EffectivePeriod        *Period                                   `bson:"effectivePeriod,omitempty" json:"effectivePeriod,omitempty"`
 	Topic                  []CodeableConcept                         `bson:"topic,omitempty" json:"topic,omitempty"`
 	Author                 []ContactDetail                           `bson:"author,omitempty" json:"author,omitempty"`
@@ -59,35 +79,47 @@ type ResearchElementDefinition struct {
 	Endorser               []ContactDetail                           `bson:"endorser,omitempty" json:"endorser,omitempty"`
 	RelatedArtifact        []RelatedArtifact                         `bson:"relatedArtifact,omitempty" json:"relatedArtifact,omitempty"`
 	Library                []string                                  `bson:"library,omitempty" json:"library,omitempty"`
+	LibraryElement         []*PrimitiveElement                       `bson:"_library,omitempty" json:"_library,omitempty"`
 	Type                   ResearchElementType                       `bson:"type" json:"type"`
+	TypeElement            *PrimitiveElement                         `bson:"_type,omitempty" json:"_type,omitempty"`
 	VariableType           *EvidenceVariableType                     `bson:"variableType,omitempty" json:"variableType,omitempty"`
+	VariableTypeElement    *PrimitiveElement                         `bson:"_variableType,omitempty" json:"_variableType,omitempty"`
 	Characteristic         []ResearchElementDefinitionCharacteristic `bson:"characteristic" json:"characteristic"`
 }
 type ResearchElementDefinitionCharacteristic struct {
-	Id                                *string          `bson:"id,omitempty" json:"id,omitempty"`
-	Extension                         []Extension      `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension                 []Extension      `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	DefinitionCodeableConcept         CodeableConcept  `bson:"definitionCodeableConcept" json:"definitionCodeableConcept"`
-	DefinitionCanonical               string           `bson:"definitionCanonical" json:"definitionCanonical"`
-	DefinitionExpression              Expression       `bson:"definitionExpression" json:"definitionExpression"`
-	DefinitionDataRequirement         DataRequirement  `bson:"definitionDataRequirement" json:"definitionDataRequirement"`
-	UsageContext                      []UsageContext   `bson:"usageContext,omitempty" json:"usageContext,omitempty"`
-	Exclude                           *bool            `bson:"exclude,omitempty" json:"exclude,omitempty"`
-	UnitOfMeasure                     *CodeableConcept `bson:"unitOfMeasure,omitempty" json:"unitOfMeasure,omitempty"`
-	StudyEffectiveDescription         *string          `bson:"studyEffectiveDescription,omitempty" json:"studyEffectiveDescription,omitempty"`
-	StudyEffectiveDateTime            *string          `bson:"studyEffectiveDateTime,omitempty" json:"studyEffectiveDateTime,omitempty"`
-	StudyEffectivePeriod              *Period          `bson:"studyEffectivePeriod,omitempty" json:"studyEffectivePeriod,omitempty"`
-	StudyEffectiveDuration            *Duration        `bson:"studyEffectiveDuration,omitempty" json:"studyEffectiveDuration,omitempty"`
-	StudyEffectiveTiming              *Timing          `bson:"studyEffectiveTiming,omitempty" json:"studyEffectiveTiming,omitempty"`
-	StudyEffectiveTimeFromStart       *Duration        `bson:"studyEffectiveTimeFromStart,omitempty" json:"studyEffectiveTimeFromStart,omitempty"`
-	StudyEffectiveGroupMeasure        *GroupMeasure    `bson:"studyEffectiveGroupMeasure,omitempty" json:"studyEffectiveGroupMeasure,omitempty"`
-	ParticipantEffectiveDescription   *string          `bson:"participantEffectiveDescription,omitempty" json:"participantEffectiveDescription,omitempty"`
-	ParticipantEffectiveDateTime      *string          `bson:"participantEffectiveDateTime,omitempty" json:"participantEffectiveDateTime,omitempty"`
-	ParticipantEffectivePeriod        *Period          `bson:"participantEffectivePeriod,omitempty" json:"participantEffectivePeriod,omitempty"`
-	ParticipantEffectiveDuration      *Duration        `bson:"participantEffectiveDuration,omitempty" json:"participantEffectiveDuration,omitempty"`
-	ParticipantEffectiveTiming        *Timing          `bson:"participantEffectiveTiming,omitempty" json:"participantEffectiveTiming,omitempty"`
-	ParticipantEffectiveTimeFromStart *Duration        `bson:"participantEffectiveTimeFromStart,omitempty" json:"participantEffectiveTimeFromStart,omitempty"`
-	ParticipantEffectiveGroupMeasure  *GroupMeasure    `bson:"participantEffectiveGroupMeasure,omitempty" json:"participantEffectiveGroupMeasure,omitempty"`
+	Id                                      *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement                               *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension                               []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension                       []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	DefinitionCodeableConcept               *CodeableConcept  `bson:"definitionCodeableConcept,omitempty" json:"definitionCodeableConcept,omitempty"`
+	DefinitionCanonical                     *string           `bson:"definitionCanonical,omitempty" json:"definitionCanonical,omitempty"`
+	DefinitionCanonicalElement              *PrimitiveElement `bson:"_definitionCanonical,omitempty" json:"_definitionCanonical,omitempty"`
+	DefinitionExpression                    *Expression       `bson:"definitionExpression,omitempty" json:"definitionExpression,omitempty"`
+	DefinitionDataRequirement               *DataRequirement  `bson:"definitionDataRequirement,omitempty" json:"definitionDataRequirement,omitempty"`
+	UsageContext                            []UsageContext    `bson:"usageContext,omitempty" json:"usageContext,omitempty"`
+	Exclude                                 *bool             `bson:"exclude,omitempty" json:"exclude,omitempty"`
+	ExcludeElement                          *PrimitiveElement `bson:"_exclude,omitempty" json:"_exclude,omitempty"`
+	UnitOfMeasure                           *CodeableConcept  `bson:"unitOfMeasure,omitempty" json:"unitOfMeasure,omitempty"`
+	StudyEffectiveDescription               *string           `bson:"studyEffectiveDescription,omitempty" json:"studyEffectiveDescription,omitempty"`
+	StudyEffectiveDescriptionElement        *PrimitiveElement `bson:"_studyEffectiveDescription,omitempty" json:"_studyEffectiveDescription,omitempty"`
+	StudyEffectiveDateTime                  *string           `bson:"studyEffectiveDateTime,omitempty" json:"studyEffectiveDateTime,omitempty"`
+	StudyEffectiveDateTimeElement           *PrimitiveElement `bson:"_studyEffectiveDateTime,omitempty" json:"_studyEffectiveDateTime,omitempty"`
+	StudyEffectivePeriod                    *Period           `bson:"studyEffectivePeriod,omitempty" json:"studyEffectivePeriod,omitempty"`
+	StudyEffectiveDuration                  *Duration         `bson:"studyEffectiveDuration,omitempty" json:"studyEffectiveDuration,omitempty"`
+	StudyEffectiveTiming                    *Timing           `bson:"studyEffectiveTiming,omitempty" json:"studyEffectiveTiming,omitempty"`
+	StudyEffectiveTimeFromStart             *Duration         `bson:"studyEffectiveTimeFromStart,omitempty" json:"studyEffectiveTimeFromStart,omitempty"`
+	StudyEffectiveGroupMeasure              *GroupMeasure     `bson:"studyEffectiveGroupMeasure,omitempty" json:"studyEffectiveGroupMeasure,omitempty"`
+	StudyEffectiveGroupMeasureElement       *PrimitiveElement `bson:"_studyEffectiveGroupMeasure,omitempty" json:"_studyEffectiveGroupMeasure,omitempty"`
+	ParticipantEffectiveDescription         *string           `bson:"participantEffectiveDescription,omitempty" json:"participantEffectiveDescription,omitempty"`
+	ParticipantEffectiveDescriptionElement  *PrimitiveElement `bson:"_participantEffectiveDescription,omitempty" json:"_participantEffectiveDescription,omitempty"`
+	ParticipantEffectiveDateTime            *string           `bson:"participantEffectiveDateTime,omitempty" json:"participantEffectiveDateTime,omitempty"`
+	ParticipantEffectiveDateTimeElement     *PrimitiveElement `bson:"_participantEffectiveDateTime,omitempty" json:"_participantEffectiveDateTime,omitempty"`
+	ParticipantEffectivePeriod              *Period           `bson:"participantEffectivePeriod,omitempty" json:"participantEffectivePeriod,omitempty"`
+	ParticipantEffectiveDuration            *Duration         `bson:"participantEffectiveDuration,omitempty" json:"participantEffectiveDuration,omitempty"`
+	ParticipantEffectiveTiming              *Timing           `bson:"participantEffectiveTiming,omitempty" json:"participantEffectiveTiming,omitempty"`
+	ParticipantEffectiveTimeFromStart       *Duration         `bson:"participantEffectiveTimeFromStart,omitempty" json:"participantEffectiveTimeFromStart,omitempty"`
+	ParticipantEffectiveGroupMeasure        *GroupMeasure     `bson:"participantEffectiveGroupMeasure,omitempty" json:"participantEffectiveGroupMeasure,omitempty"`
+	ParticipantEffectiveGroupMeasureElement *PrimitiveElement `bson:"_participantEffectiveGroupMeasure,omitempty" json:"_participantEffectiveGroupMeasure,omitempty"`
 }
 type OtherResearchElementDefinition ResearchElementDefinition
 

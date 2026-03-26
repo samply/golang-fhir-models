@@ -21,76 +21,91 @@ import "encoding/json"
 
 // MedicationKnowledge is documented here http://hl7.org/fhir/StructureDefinition/MedicationKnowledge
 type MedicationKnowledge struct {
-	Id                         *string                                         `bson:"id,omitempty" json:"id,omitempty"`
-	Meta                       *Meta                                           `bson:"meta,omitempty" json:"meta,omitempty"`
-	ImplicitRules              *string                                         `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
-	Language                   *string                                         `bson:"language,omitempty" json:"language,omitempty"`
-	Text                       *Narrative                                      `bson:"text,omitempty" json:"text,omitempty"`
-	Extension                  []Extension                                     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension          []Extension                                     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Code                       *CodeableConcept                                `bson:"code,omitempty" json:"code,omitempty"`
-	Status                     *string                                         `bson:"status,omitempty" json:"status,omitempty"`
-	Manufacturer               *Reference                                      `bson:"manufacturer,omitempty" json:"manufacturer,omitempty"`
-	DoseForm                   *CodeableConcept                                `bson:"doseForm,omitempty" json:"doseForm,omitempty"`
-	Amount                     *Quantity                                       `bson:"amount,omitempty" json:"amount,omitempty"`
-	Synonym                    []string                                        `bson:"synonym,omitempty" json:"synonym,omitempty"`
-	RelatedMedicationKnowledge []MedicationKnowledgeRelatedMedicationKnowledge `bson:"relatedMedicationKnowledge,omitempty" json:"relatedMedicationKnowledge,omitempty"`
-	AssociatedMedication       []Reference                                     `bson:"associatedMedication,omitempty" json:"associatedMedication,omitempty"`
-	ProductType                []CodeableConcept                               `bson:"productType,omitempty" json:"productType,omitempty"`
-	Monograph                  []MedicationKnowledgeMonograph                  `bson:"monograph,omitempty" json:"monograph,omitempty"`
-	Ingredient                 []MedicationKnowledgeIngredient                 `bson:"ingredient,omitempty" json:"ingredient,omitempty"`
-	PreparationInstruction     *string                                         `bson:"preparationInstruction,omitempty" json:"preparationInstruction,omitempty"`
-	IntendedRoute              []CodeableConcept                               `bson:"intendedRoute,omitempty" json:"intendedRoute,omitempty"`
-	Cost                       []MedicationKnowledgeCost                       `bson:"cost,omitempty" json:"cost,omitempty"`
-	MonitoringProgram          []MedicationKnowledgeMonitoringProgram          `bson:"monitoringProgram,omitempty" json:"monitoringProgram,omitempty"`
-	AdministrationGuidelines   []MedicationKnowledgeAdministrationGuidelines   `bson:"administrationGuidelines,omitempty" json:"administrationGuidelines,omitempty"`
-	MedicineClassification     []MedicationKnowledgeMedicineClassification     `bson:"medicineClassification,omitempty" json:"medicineClassification,omitempty"`
-	Packaging                  *MedicationKnowledgePackaging                   `bson:"packaging,omitempty" json:"packaging,omitempty"`
-	DrugCharacteristic         []MedicationKnowledgeDrugCharacteristic         `bson:"drugCharacteristic,omitempty" json:"drugCharacteristic,omitempty"`
-	Contraindication           []Reference                                     `bson:"contraindication,omitempty" json:"contraindication,omitempty"`
-	Regulatory                 []MedicationKnowledgeRegulatory                 `bson:"regulatory,omitempty" json:"regulatory,omitempty"`
-	Kinetics                   []MedicationKnowledgeKinetics                   `bson:"kinetics,omitempty" json:"kinetics,omitempty"`
+	Id                            *string                                         `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement                     *PrimitiveElement                               `bson:"_id,omitempty" json:"_id,omitempty"`
+	Meta                          *Meta                                           `bson:"meta,omitempty" json:"meta,omitempty"`
+	ImplicitRules                 *string                                         `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
+	ImplicitRulesElement          *PrimitiveElement                               `bson:"_implicitRules,omitempty" json:"_implicitRules,omitempty"`
+	Language                      *string                                         `bson:"language,omitempty" json:"language,omitempty"`
+	LanguageElement               *PrimitiveElement                               `bson:"_language,omitempty" json:"_language,omitempty"`
+	Text                          *Narrative                                      `bson:"text,omitempty" json:"text,omitempty"`
+	Extension                     []Extension                                     `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension             []Extension                                     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Code                          *CodeableConcept                                `bson:"code,omitempty" json:"code,omitempty"`
+	Status                        *string                                         `bson:"status,omitempty" json:"status,omitempty"`
+	StatusElement                 *PrimitiveElement                               `bson:"_status,omitempty" json:"_status,omitempty"`
+	Manufacturer                  *Reference                                      `bson:"manufacturer,omitempty" json:"manufacturer,omitempty"`
+	DoseForm                      *CodeableConcept                                `bson:"doseForm,omitempty" json:"doseForm,omitempty"`
+	Amount                        *Quantity                                       `bson:"amount,omitempty" json:"amount,omitempty"`
+	Synonym                       []string                                        `bson:"synonym,omitempty" json:"synonym,omitempty"`
+	SynonymElement                []*PrimitiveElement                             `bson:"_synonym,omitempty" json:"_synonym,omitempty"`
+	RelatedMedicationKnowledge    []MedicationKnowledgeRelatedMedicationKnowledge `bson:"relatedMedicationKnowledge,omitempty" json:"relatedMedicationKnowledge,omitempty"`
+	AssociatedMedication          []Reference                                     `bson:"associatedMedication,omitempty" json:"associatedMedication,omitempty"`
+	ProductType                   []CodeableConcept                               `bson:"productType,omitempty" json:"productType,omitempty"`
+	Monograph                     []MedicationKnowledgeMonograph                  `bson:"monograph,omitempty" json:"monograph,omitempty"`
+	Ingredient                    []MedicationKnowledgeIngredient                 `bson:"ingredient,omitempty" json:"ingredient,omitempty"`
+	PreparationInstruction        *string                                         `bson:"preparationInstruction,omitempty" json:"preparationInstruction,omitempty"`
+	PreparationInstructionElement *PrimitiveElement                               `bson:"_preparationInstruction,omitempty" json:"_preparationInstruction,omitempty"`
+	IntendedRoute                 []CodeableConcept                               `bson:"intendedRoute,omitempty" json:"intendedRoute,omitempty"`
+	Cost                          []MedicationKnowledgeCost                       `bson:"cost,omitempty" json:"cost,omitempty"`
+	MonitoringProgram             []MedicationKnowledgeMonitoringProgram          `bson:"monitoringProgram,omitempty" json:"monitoringProgram,omitempty"`
+	AdministrationGuidelines      []MedicationKnowledgeAdministrationGuidelines   `bson:"administrationGuidelines,omitempty" json:"administrationGuidelines,omitempty"`
+	MedicineClassification        []MedicationKnowledgeMedicineClassification     `bson:"medicineClassification,omitempty" json:"medicineClassification,omitempty"`
+	Packaging                     *MedicationKnowledgePackaging                   `bson:"packaging,omitempty" json:"packaging,omitempty"`
+	DrugCharacteristic            []MedicationKnowledgeDrugCharacteristic         `bson:"drugCharacteristic,omitempty" json:"drugCharacteristic,omitempty"`
+	Contraindication              []Reference                                     `bson:"contraindication,omitempty" json:"contraindication,omitempty"`
+	Regulatory                    []MedicationKnowledgeRegulatory                 `bson:"regulatory,omitempty" json:"regulatory,omitempty"`
+	Kinetics                      []MedicationKnowledgeKinetics                   `bson:"kinetics,omitempty" json:"kinetics,omitempty"`
 }
 type MedicationKnowledgeRelatedMedicationKnowledge struct {
-	Id                *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type              CodeableConcept `bson:"type" json:"type"`
-	Reference         []Reference     `bson:"reference" json:"reference"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type              CodeableConcept   `bson:"type" json:"type"`
+	Reference         []Reference       `bson:"reference" json:"reference"`
 }
 type MedicationKnowledgeMonograph struct {
-	Id                *string          `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension      `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension      `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type              *CodeableConcept `bson:"type,omitempty" json:"type,omitempty"`
-	Source            *Reference       `bson:"source,omitempty" json:"source,omitempty"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type              *CodeableConcept  `bson:"type,omitempty" json:"type,omitempty"`
+	Source            *Reference        `bson:"source,omitempty" json:"source,omitempty"`
 }
 type MedicationKnowledgeIngredient struct {
-	Id                  *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension           []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension   []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	ItemCodeableConcept CodeableConcept `bson:"itemCodeableConcept" json:"itemCodeableConcept"`
-	ItemReference       Reference       `bson:"itemReference" json:"itemReference"`
-	IsActive            *bool           `bson:"isActive,omitempty" json:"isActive,omitempty"`
-	Strength            *Ratio          `bson:"strength,omitempty" json:"strength,omitempty"`
+	Id                  *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement           *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension           []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension   []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	ItemCodeableConcept *CodeableConcept  `bson:"itemCodeableConcept,omitempty" json:"itemCodeableConcept,omitempty"`
+	ItemReference       *Reference        `bson:"itemReference,omitempty" json:"itemReference,omitempty"`
+	IsActive            *bool             `bson:"isActive,omitempty" json:"isActive,omitempty"`
+	IsActiveElement     *PrimitiveElement `bson:"_isActive,omitempty" json:"_isActive,omitempty"`
+	Strength            *Ratio            `bson:"strength,omitempty" json:"strength,omitempty"`
 }
 type MedicationKnowledgeCost struct {
-	Id                *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type              CodeableConcept `bson:"type" json:"type"`
-	Source            *string         `bson:"source,omitempty" json:"source,omitempty"`
-	Cost              Money           `bson:"cost" json:"cost"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type              CodeableConcept   `bson:"type" json:"type"`
+	Source            *string           `bson:"source,omitempty" json:"source,omitempty"`
+	SourceElement     *PrimitiveElement `bson:"_source,omitempty" json:"_source,omitempty"`
+	Cost              Money             `bson:"cost" json:"cost"`
 }
 type MedicationKnowledgeMonitoringProgram struct {
-	Id                *string          `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension      `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension      `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type              *CodeableConcept `bson:"type,omitempty" json:"type,omitempty"`
-	Name              *string          `bson:"name,omitempty" json:"name,omitempty"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type              *CodeableConcept  `bson:"type,omitempty" json:"type,omitempty"`
+	Name              *string           `bson:"name,omitempty" json:"name,omitempty"`
+	NameElement       *PrimitiveElement `bson:"_name,omitempty" json:"_name,omitempty"`
 }
 type MedicationKnowledgeAdministrationGuidelines struct {
 	Id                        *string                                                             `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement                 *PrimitiveElement                                                   `bson:"_id,omitempty" json:"_id,omitempty"`
 	Extension                 []Extension                                                         `bson:"extension,omitempty" json:"extension,omitempty"`
 	ModifierExtension         []Extension                                                         `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
 	Dosage                    []MedicationKnowledgeAdministrationGuidelinesDosage                 `bson:"dosage,omitempty" json:"dosage,omitempty"`
@@ -99,46 +114,55 @@ type MedicationKnowledgeAdministrationGuidelines struct {
 	PatientCharacteristics    []MedicationKnowledgeAdministrationGuidelinesPatientCharacteristics `bson:"patientCharacteristics,omitempty" json:"patientCharacteristics,omitempty"`
 }
 type MedicationKnowledgeAdministrationGuidelinesDosage struct {
-	Id                *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type              CodeableConcept `bson:"type" json:"type"`
-	Dosage            []Dosage        `bson:"dosage" json:"dosage"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type              CodeableConcept   `bson:"type" json:"type"`
+	Dosage            []Dosage          `bson:"dosage" json:"dosage"`
 }
 type MedicationKnowledgeAdministrationGuidelinesPatientCharacteristics struct {
-	Id                            *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension                     []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension             []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	CharacteristicCodeableConcept CodeableConcept `bson:"characteristicCodeableConcept" json:"characteristicCodeableConcept"`
-	CharacteristicQuantity        Quantity        `bson:"characteristicQuantity" json:"characteristicQuantity"`
-	Value                         []string        `bson:"value,omitempty" json:"value,omitempty"`
+	Id                            *string             `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement                     *PrimitiveElement   `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension                     []Extension         `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension             []Extension         `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	CharacteristicCodeableConcept *CodeableConcept    `bson:"characteristicCodeableConcept,omitempty" json:"characteristicCodeableConcept,omitempty"`
+	CharacteristicQuantity        *Quantity           `bson:"characteristicQuantity,omitempty" json:"characteristicQuantity,omitempty"`
+	Value                         []string            `bson:"value,omitempty" json:"value,omitempty"`
+	ValueElement                  []*PrimitiveElement `bson:"_value,omitempty" json:"_value,omitempty"`
 }
 type MedicationKnowledgeMedicineClassification struct {
 	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
 	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
 	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
 	Type              CodeableConcept   `bson:"type" json:"type"`
 	Classification    []CodeableConcept `bson:"classification,omitempty" json:"classification,omitempty"`
 }
 type MedicationKnowledgePackaging struct {
-	Id                *string          `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension      `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension      `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type              *CodeableConcept `bson:"type,omitempty" json:"type,omitempty"`
-	Quantity          *Quantity        `bson:"quantity,omitempty" json:"quantity,omitempty"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type              *CodeableConcept  `bson:"type,omitempty" json:"type,omitempty"`
+	Quantity          *Quantity         `bson:"quantity,omitempty" json:"quantity,omitempty"`
 }
 type MedicationKnowledgeDrugCharacteristic struct {
-	Id                   *string          `bson:"id,omitempty" json:"id,omitempty"`
-	Extension            []Extension      `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension    []Extension      `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type                 *CodeableConcept `bson:"type,omitempty" json:"type,omitempty"`
-	ValueCodeableConcept *CodeableConcept `bson:"valueCodeableConcept,omitempty" json:"valueCodeableConcept,omitempty"`
-	ValueString          *string          `bson:"valueString,omitempty" json:"valueString,omitempty"`
-	ValueQuantity        *Quantity        `bson:"valueQuantity,omitempty" json:"valueQuantity,omitempty"`
-	ValueBase64Binary    *string          `bson:"valueBase64Binary,omitempty" json:"valueBase64Binary,omitempty"`
+	Id                       *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement                *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension                []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension        []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type                     *CodeableConcept  `bson:"type,omitempty" json:"type,omitempty"`
+	ValueCodeableConcept     *CodeableConcept  `bson:"valueCodeableConcept,omitempty" json:"valueCodeableConcept,omitempty"`
+	ValueString              *string           `bson:"valueString,omitempty" json:"valueString,omitempty"`
+	ValueStringElement       *PrimitiveElement `bson:"_valueString,omitempty" json:"_valueString,omitempty"`
+	ValueQuantity            *Quantity         `bson:"valueQuantity,omitempty" json:"valueQuantity,omitempty"`
+	ValueBase64Binary        *string           `bson:"valueBase64Binary,omitempty" json:"valueBase64Binary,omitempty"`
+	ValueBase64BinaryElement *PrimitiveElement `bson:"_valueBase64Binary,omitempty" json:"_valueBase64Binary,omitempty"`
 }
 type MedicationKnowledgeRegulatory struct {
 	Id                  *string                                     `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement           *PrimitiveElement                           `bson:"_id,omitempty" json:"_id,omitempty"`
 	Extension           []Extension                                 `bson:"extension,omitempty" json:"extension,omitempty"`
 	ModifierExtension   []Extension                                 `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
 	RegulatoryAuthority Reference                                   `bson:"regulatoryAuthority" json:"regulatoryAuthority"`
@@ -147,32 +171,37 @@ type MedicationKnowledgeRegulatory struct {
 	MaxDispense         *MedicationKnowledgeRegulatoryMaxDispense   `bson:"maxDispense,omitempty" json:"maxDispense,omitempty"`
 }
 type MedicationKnowledgeRegulatorySubstitution struct {
-	Id                *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Type              CodeableConcept `bson:"type" json:"type"`
-	Allowed           bool            `bson:"allowed" json:"allowed"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Type              CodeableConcept   `bson:"type" json:"type"`
+	Allowed           bool              `bson:"allowed" json:"allowed"`
+	AllowedElement    *PrimitiveElement `bson:"_allowed,omitempty" json:"_allowed,omitempty"`
 }
 type MedicationKnowledgeRegulatorySchedule struct {
-	Id                *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Schedule          CodeableConcept `bson:"schedule" json:"schedule"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Schedule          CodeableConcept   `bson:"schedule" json:"schedule"`
 }
 type MedicationKnowledgeRegulatoryMaxDispense struct {
-	Id                *string     `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Quantity          Quantity    `bson:"quantity" json:"quantity"`
-	Period            *Duration   `bson:"period,omitempty" json:"period,omitempty"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Quantity          Quantity          `bson:"quantity" json:"quantity"`
+	Period            *Duration         `bson:"period,omitempty" json:"period,omitempty"`
 }
 type MedicationKnowledgeKinetics struct {
-	Id                *string     `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	AreaUnderCurve    []Quantity  `bson:"areaUnderCurve,omitempty" json:"areaUnderCurve,omitempty"`
-	LethalDose50      []Quantity  `bson:"lethalDose50,omitempty" json:"lethalDose50,omitempty"`
-	HalfLifePeriod    *Duration   `bson:"halfLifePeriod,omitempty" json:"halfLifePeriod,omitempty"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	AreaUnderCurve    []Quantity        `bson:"areaUnderCurve,omitempty" json:"areaUnderCurve,omitempty"`
+	LethalDose50      []Quantity        `bson:"lethalDose50,omitempty" json:"lethalDose50,omitempty"`
+	HalfLifePeriod    *Duration         `bson:"halfLifePeriod,omitempty" json:"halfLifePeriod,omitempty"`
 }
 type OtherMedicationKnowledge MedicationKnowledge
 

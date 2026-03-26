@@ -21,44 +21,57 @@ import "encoding/json"
 
 // Group is documented here http://hl7.org/fhir/StructureDefinition/Group
 type Group struct {
-	Id                *string               `bson:"id,omitempty" json:"id,omitempty"`
-	Meta              *Meta                 `bson:"meta,omitempty" json:"meta,omitempty"`
-	ImplicitRules     *string               `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
-	Language          *string               `bson:"language,omitempty" json:"language,omitempty"`
-	Text              *Narrative            `bson:"text,omitempty" json:"text,omitempty"`
-	Extension         []Extension           `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension           `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Identifier        []Identifier          `bson:"identifier,omitempty" json:"identifier,omitempty"`
-	Active            *bool                 `bson:"active,omitempty" json:"active,omitempty"`
-	Type              GroupType             `bson:"type" json:"type"`
-	Actual            bool                  `bson:"actual" json:"actual"`
-	Code              *CodeableConcept      `bson:"code,omitempty" json:"code,omitempty"`
-	Name              *string               `bson:"name,omitempty" json:"name,omitempty"`
-	Quantity          *int                  `bson:"quantity,omitempty" json:"quantity,omitempty"`
-	ManagingEntity    *Reference            `bson:"managingEntity,omitempty" json:"managingEntity,omitempty"`
-	Characteristic    []GroupCharacteristic `bson:"characteristic,omitempty" json:"characteristic,omitempty"`
-	Member            []GroupMember         `bson:"member,omitempty" json:"member,omitempty"`
+	Id                   *string               `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement            *PrimitiveElement     `bson:"_id,omitempty" json:"_id,omitempty"`
+	Meta                 *Meta                 `bson:"meta,omitempty" json:"meta,omitempty"`
+	ImplicitRules        *string               `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
+	ImplicitRulesElement *PrimitiveElement     `bson:"_implicitRules,omitempty" json:"_implicitRules,omitempty"`
+	Language             *string               `bson:"language,omitempty" json:"language,omitempty"`
+	LanguageElement      *PrimitiveElement     `bson:"_language,omitempty" json:"_language,omitempty"`
+	Text                 *Narrative            `bson:"text,omitempty" json:"text,omitempty"`
+	Extension            []Extension           `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension    []Extension           `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Identifier           []Identifier          `bson:"identifier,omitempty" json:"identifier,omitempty"`
+	Active               *bool                 `bson:"active,omitempty" json:"active,omitempty"`
+	ActiveElement        *PrimitiveElement     `bson:"_active,omitempty" json:"_active,omitempty"`
+	Type                 GroupType             `bson:"type" json:"type"`
+	TypeElement          *PrimitiveElement     `bson:"_type,omitempty" json:"_type,omitempty"`
+	Actual               bool                  `bson:"actual" json:"actual"`
+	ActualElement        *PrimitiveElement     `bson:"_actual,omitempty" json:"_actual,omitempty"`
+	Code                 *CodeableConcept      `bson:"code,omitempty" json:"code,omitempty"`
+	Name                 *string               `bson:"name,omitempty" json:"name,omitempty"`
+	NameElement          *PrimitiveElement     `bson:"_name,omitempty" json:"_name,omitempty"`
+	Quantity             *int                  `bson:"quantity,omitempty" json:"quantity,omitempty"`
+	QuantityElement      *PrimitiveElement     `bson:"_quantity,omitempty" json:"_quantity,omitempty"`
+	ManagingEntity       *Reference            `bson:"managingEntity,omitempty" json:"managingEntity,omitempty"`
+	Characteristic       []GroupCharacteristic `bson:"characteristic,omitempty" json:"characteristic,omitempty"`
+	Member               []GroupMember         `bson:"member,omitempty" json:"member,omitempty"`
 }
 type GroupCharacteristic struct {
-	Id                   *string         `bson:"id,omitempty" json:"id,omitempty"`
-	Extension            []Extension     `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension    []Extension     `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Code                 CodeableConcept `bson:"code" json:"code"`
-	ValueCodeableConcept CodeableConcept `bson:"valueCodeableConcept" json:"valueCodeableConcept"`
-	ValueBoolean         bool            `bson:"valueBoolean" json:"valueBoolean"`
-	ValueQuantity        Quantity        `bson:"valueQuantity" json:"valueQuantity"`
-	ValueRange           Range           `bson:"valueRange" json:"valueRange"`
-	ValueReference       Reference       `bson:"valueReference" json:"valueReference"`
-	Exclude              bool            `bson:"exclude" json:"exclude"`
-	Period               *Period         `bson:"period,omitempty" json:"period,omitempty"`
+	Id                   *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement            *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension            []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension    []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Code                 CodeableConcept   `bson:"code" json:"code"`
+	ValueCodeableConcept *CodeableConcept  `bson:"valueCodeableConcept,omitempty" json:"valueCodeableConcept,omitempty"`
+	ValueBoolean         *bool             `bson:"valueBoolean,omitempty" json:"valueBoolean,omitempty"`
+	ValueBooleanElement  *PrimitiveElement `bson:"_valueBoolean,omitempty" json:"_valueBoolean,omitempty"`
+	ValueQuantity        *Quantity         `bson:"valueQuantity,omitempty" json:"valueQuantity,omitempty"`
+	ValueRange           *Range            `bson:"valueRange,omitempty" json:"valueRange,omitempty"`
+	ValueReference       *Reference        `bson:"valueReference,omitempty" json:"valueReference,omitempty"`
+	Exclude              bool              `bson:"exclude" json:"exclude"`
+	ExcludeElement       *PrimitiveElement `bson:"_exclude,omitempty" json:"_exclude,omitempty"`
+	Period               *Period           `bson:"period,omitempty" json:"period,omitempty"`
 }
 type GroupMember struct {
-	Id                *string     `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Entity            Reference   `bson:"entity" json:"entity"`
-	Period            *Period     `bson:"period,omitempty" json:"period,omitempty"`
-	Inactive          *bool       `bson:"inactive,omitempty" json:"inactive,omitempty"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Entity            Reference         `bson:"entity" json:"entity"`
+	Period            *Period           `bson:"period,omitempty" json:"period,omitempty"`
+	Inactive          *bool             `bson:"inactive,omitempty" json:"inactive,omitempty"`
+	InactiveElement   *PrimitiveElement `bson:"_inactive,omitempty" json:"_inactive,omitempty"`
 }
 type OtherGroup Group
 

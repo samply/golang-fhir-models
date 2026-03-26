@@ -21,89 +21,136 @@ import "encoding/json"
 
 // CodeSystem is documented here http://hl7.org/fhir/StructureDefinition/CodeSystem
 type CodeSystem struct {
-	Id                *string                     `bson:"id,omitempty" json:"id,omitempty"`
-	Meta              *Meta                       `bson:"meta,omitempty" json:"meta,omitempty"`
-	ImplicitRules     *string                     `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
-	Language          *string                     `bson:"language,omitempty" json:"language,omitempty"`
-	Text              *Narrative                  `bson:"text,omitempty" json:"text,omitempty"`
-	Extension         []Extension                 `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension                 `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Url               *string                     `bson:"url,omitempty" json:"url,omitempty"`
-	Identifier        []Identifier                `bson:"identifier,omitempty" json:"identifier,omitempty"`
-	Version           *string                     `bson:"version,omitempty" json:"version,omitempty"`
-	Name              *string                     `bson:"name,omitempty" json:"name,omitempty"`
-	Title             *string                     `bson:"title,omitempty" json:"title,omitempty"`
-	Status            PublicationStatus           `bson:"status" json:"status"`
-	Experimental      *bool                       `bson:"experimental,omitempty" json:"experimental,omitempty"`
-	Date              *string                     `bson:"date,omitempty" json:"date,omitempty"`
-	Publisher         *string                     `bson:"publisher,omitempty" json:"publisher,omitempty"`
-	Contact           []ContactDetail             `bson:"contact,omitempty" json:"contact,omitempty"`
-	Description       *string                     `bson:"description,omitempty" json:"description,omitempty"`
-	UseContext        []UsageContext              `bson:"useContext,omitempty" json:"useContext,omitempty"`
-	Jurisdiction      []CodeableConcept           `bson:"jurisdiction,omitempty" json:"jurisdiction,omitempty"`
-	Purpose           *string                     `bson:"purpose,omitempty" json:"purpose,omitempty"`
-	Copyright         *string                     `bson:"copyright,omitempty" json:"copyright,omitempty"`
-	CaseSensitive     *bool                       `bson:"caseSensitive,omitempty" json:"caseSensitive,omitempty"`
-	ValueSet          *string                     `bson:"valueSet,omitempty" json:"valueSet,omitempty"`
-	HierarchyMeaning  *CodeSystemHierarchyMeaning `bson:"hierarchyMeaning,omitempty" json:"hierarchyMeaning,omitempty"`
-	Compositional     *bool                       `bson:"compositional,omitempty" json:"compositional,omitempty"`
-	VersionNeeded     *bool                       `bson:"versionNeeded,omitempty" json:"versionNeeded,omitempty"`
-	Content           CodeSystemContentMode       `bson:"content" json:"content"`
-	Supplements       *string                     `bson:"supplements,omitempty" json:"supplements,omitempty"`
-	Count             *int                        `bson:"count,omitempty" json:"count,omitempty"`
-	Filter            []CodeSystemFilter          `bson:"filter,omitempty" json:"filter,omitempty"`
-	Property          []CodeSystemProperty        `bson:"property,omitempty" json:"property,omitempty"`
-	Concept           []CodeSystemConcept         `bson:"concept,omitempty" json:"concept,omitempty"`
+	Id                      *string                     `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement               *PrimitiveElement           `bson:"_id,omitempty" json:"_id,omitempty"`
+	Meta                    *Meta                       `bson:"meta,omitempty" json:"meta,omitempty"`
+	ImplicitRules           *string                     `bson:"implicitRules,omitempty" json:"implicitRules,omitempty"`
+	ImplicitRulesElement    *PrimitiveElement           `bson:"_implicitRules,omitempty" json:"_implicitRules,omitempty"`
+	Language                *string                     `bson:"language,omitempty" json:"language,omitempty"`
+	LanguageElement         *PrimitiveElement           `bson:"_language,omitempty" json:"_language,omitempty"`
+	Text                    *Narrative                  `bson:"text,omitempty" json:"text,omitempty"`
+	Extension               []Extension                 `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension       []Extension                 `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Url                     *string                     `bson:"url,omitempty" json:"url,omitempty"`
+	UrlElement              *PrimitiveElement           `bson:"_url,omitempty" json:"_url,omitempty"`
+	Identifier              []Identifier                `bson:"identifier,omitempty" json:"identifier,omitempty"`
+	Version                 *string                     `bson:"version,omitempty" json:"version,omitempty"`
+	VersionElement          *PrimitiveElement           `bson:"_version,omitempty" json:"_version,omitempty"`
+	Name                    *string                     `bson:"name,omitempty" json:"name,omitempty"`
+	NameElement             *PrimitiveElement           `bson:"_name,omitempty" json:"_name,omitempty"`
+	Title                   *string                     `bson:"title,omitempty" json:"title,omitempty"`
+	TitleElement            *PrimitiveElement           `bson:"_title,omitempty" json:"_title,omitempty"`
+	Status                  PublicationStatus           `bson:"status" json:"status"`
+	StatusElement           *PrimitiveElement           `bson:"_status,omitempty" json:"_status,omitempty"`
+	Experimental            *bool                       `bson:"experimental,omitempty" json:"experimental,omitempty"`
+	ExperimentalElement     *PrimitiveElement           `bson:"_experimental,omitempty" json:"_experimental,omitempty"`
+	Date                    *string                     `bson:"date,omitempty" json:"date,omitempty"`
+	DateElement             *PrimitiveElement           `bson:"_date,omitempty" json:"_date,omitempty"`
+	Publisher               *string                     `bson:"publisher,omitempty" json:"publisher,omitempty"`
+	PublisherElement        *PrimitiveElement           `bson:"_publisher,omitempty" json:"_publisher,omitempty"`
+	Contact                 []ContactDetail             `bson:"contact,omitempty" json:"contact,omitempty"`
+	Description             *string                     `bson:"description,omitempty" json:"description,omitempty"`
+	DescriptionElement      *PrimitiveElement           `bson:"_description,omitempty" json:"_description,omitempty"`
+	UseContext              []UsageContext              `bson:"useContext,omitempty" json:"useContext,omitempty"`
+	Jurisdiction            []CodeableConcept           `bson:"jurisdiction,omitempty" json:"jurisdiction,omitempty"`
+	Purpose                 *string                     `bson:"purpose,omitempty" json:"purpose,omitempty"`
+	PurposeElement          *PrimitiveElement           `bson:"_purpose,omitempty" json:"_purpose,omitempty"`
+	Copyright               *string                     `bson:"copyright,omitempty" json:"copyright,omitempty"`
+	CopyrightElement        *PrimitiveElement           `bson:"_copyright,omitempty" json:"_copyright,omitempty"`
+	CaseSensitive           *bool                       `bson:"caseSensitive,omitempty" json:"caseSensitive,omitempty"`
+	CaseSensitiveElement    *PrimitiveElement           `bson:"_caseSensitive,omitempty" json:"_caseSensitive,omitempty"`
+	ValueSet                *string                     `bson:"valueSet,omitempty" json:"valueSet,omitempty"`
+	ValueSetElement         *PrimitiveElement           `bson:"_valueSet,omitempty" json:"_valueSet,omitempty"`
+	HierarchyMeaning        *CodeSystemHierarchyMeaning `bson:"hierarchyMeaning,omitempty" json:"hierarchyMeaning,omitempty"`
+	HierarchyMeaningElement *PrimitiveElement           `bson:"_hierarchyMeaning,omitempty" json:"_hierarchyMeaning,omitempty"`
+	Compositional           *bool                       `bson:"compositional,omitempty" json:"compositional,omitempty"`
+	CompositionalElement    *PrimitiveElement           `bson:"_compositional,omitempty" json:"_compositional,omitempty"`
+	VersionNeeded           *bool                       `bson:"versionNeeded,omitempty" json:"versionNeeded,omitempty"`
+	VersionNeededElement    *PrimitiveElement           `bson:"_versionNeeded,omitempty" json:"_versionNeeded,omitempty"`
+	Content                 CodeSystemContentMode       `bson:"content" json:"content"`
+	ContentElement          *PrimitiveElement           `bson:"_content,omitempty" json:"_content,omitempty"`
+	Supplements             *string                     `bson:"supplements,omitempty" json:"supplements,omitempty"`
+	SupplementsElement      *PrimitiveElement           `bson:"_supplements,omitempty" json:"_supplements,omitempty"`
+	Count                   *int                        `bson:"count,omitempty" json:"count,omitempty"`
+	CountElement            *PrimitiveElement           `bson:"_count,omitempty" json:"_count,omitempty"`
+	Filter                  []CodeSystemFilter          `bson:"filter,omitempty" json:"filter,omitempty"`
+	Property                []CodeSystemProperty        `bson:"property,omitempty" json:"property,omitempty"`
+	Concept                 []CodeSystemConcept         `bson:"concept,omitempty" json:"concept,omitempty"`
 }
 type CodeSystemFilter struct {
-	Id                *string          `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension      `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension      `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Code              string           `bson:"code" json:"code"`
-	Description       *string          `bson:"description,omitempty" json:"description,omitempty"`
-	Operator          []FilterOperator `bson:"operator" json:"operator"`
-	Value             string           `bson:"value" json:"value"`
+	Id                 *string             `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement          *PrimitiveElement   `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension          []Extension         `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension  []Extension         `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Code               string              `bson:"code" json:"code"`
+	CodeElement        *PrimitiveElement   `bson:"_code,omitempty" json:"_code,omitempty"`
+	Description        *string             `bson:"description,omitempty" json:"description,omitempty"`
+	DescriptionElement *PrimitiveElement   `bson:"_description,omitempty" json:"_description,omitempty"`
+	Operator           []FilterOperator    `bson:"operator" json:"operator"`
+	OperatorElement    []*PrimitiveElement `bson:"_operator,omitempty" json:"_operator,omitempty"`
+	Value              string              `bson:"value" json:"value"`
+	ValueElement       *PrimitiveElement   `bson:"_value,omitempty" json:"_value,omitempty"`
 }
 type CodeSystemProperty struct {
-	Id                *string      `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension  `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension  `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Code              string       `bson:"code" json:"code"`
-	Uri               *string      `bson:"uri,omitempty" json:"uri,omitempty"`
-	Description       *string      `bson:"description,omitempty" json:"description,omitempty"`
-	Type              PropertyType `bson:"type" json:"type"`
+	Id                 *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement          *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension          []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension  []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Code               string            `bson:"code" json:"code"`
+	CodeElement        *PrimitiveElement `bson:"_code,omitempty" json:"_code,omitempty"`
+	Uri                *string           `bson:"uri,omitempty" json:"uri,omitempty"`
+	UriElement         *PrimitiveElement `bson:"_uri,omitempty" json:"_uri,omitempty"`
+	Description        *string           `bson:"description,omitempty" json:"description,omitempty"`
+	DescriptionElement *PrimitiveElement `bson:"_description,omitempty" json:"_description,omitempty"`
+	Type               PropertyType      `bson:"type" json:"type"`
+	TypeElement        *PrimitiveElement `bson:"_type,omitempty" json:"_type,omitempty"`
 }
 type CodeSystemConcept struct {
 	Id                *string                        `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement              `bson:"_id,omitempty" json:"_id,omitempty"`
 	Extension         []Extension                    `bson:"extension,omitempty" json:"extension,omitempty"`
 	ModifierExtension []Extension                    `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
 	Code              string                         `bson:"code" json:"code"`
+	CodeElement       *PrimitiveElement              `bson:"_code,omitempty" json:"_code,omitempty"`
 	Display           *string                        `bson:"display,omitempty" json:"display,omitempty"`
+	DisplayElement    *PrimitiveElement              `bson:"_display,omitempty" json:"_display,omitempty"`
 	Definition        *string                        `bson:"definition,omitempty" json:"definition,omitempty"`
+	DefinitionElement *PrimitiveElement              `bson:"_definition,omitempty" json:"_definition,omitempty"`
 	Designation       []CodeSystemConceptDesignation `bson:"designation,omitempty" json:"designation,omitempty"`
 	Property          []CodeSystemConceptProperty    `bson:"property,omitempty" json:"property,omitempty"`
 	Concept           []CodeSystemConcept            `bson:"concept,omitempty" json:"concept,omitempty"`
 }
 type CodeSystemConceptDesignation struct {
-	Id                *string     `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Language          *string     `bson:"language,omitempty" json:"language,omitempty"`
-	Use               *Coding     `bson:"use,omitempty" json:"use,omitempty"`
-	Value             string      `bson:"value" json:"value"`
+	Id                *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement         *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension         []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Language          *string           `bson:"language,omitempty" json:"language,omitempty"`
+	LanguageElement   *PrimitiveElement `bson:"_language,omitempty" json:"_language,omitempty"`
+	Use               *Coding           `bson:"use,omitempty" json:"use,omitempty"`
+	Value             string            `bson:"value" json:"value"`
+	ValueElement      *PrimitiveElement `bson:"_value,omitempty" json:"_value,omitempty"`
 }
 type CodeSystemConceptProperty struct {
-	Id                *string     `bson:"id,omitempty" json:"id,omitempty"`
-	Extension         []Extension `bson:"extension,omitempty" json:"extension,omitempty"`
-	ModifierExtension []Extension `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
-	Code              string      `bson:"code" json:"code"`
-	ValueCode         string      `bson:"valueCode" json:"valueCode"`
-	ValueCoding       Coding      `bson:"valueCoding" json:"valueCoding"`
-	ValueString       string      `bson:"valueString" json:"valueString"`
-	ValueInteger      int         `bson:"valueInteger" json:"valueInteger"`
-	ValueBoolean      bool        `bson:"valueBoolean" json:"valueBoolean"`
-	ValueDateTime     string      `bson:"valueDateTime" json:"valueDateTime"`
-	ValueDecimal      json.Number `bson:"valueDecimal" json:"valueDecimal"`
+	Id                   *string           `bson:"id,omitempty" json:"id,omitempty"`
+	IdElement            *PrimitiveElement `bson:"_id,omitempty" json:"_id,omitempty"`
+	Extension            []Extension       `bson:"extension,omitempty" json:"extension,omitempty"`
+	ModifierExtension    []Extension       `bson:"modifierExtension,omitempty" json:"modifierExtension,omitempty"`
+	Code                 string            `bson:"code" json:"code"`
+	CodeElement          *PrimitiveElement `bson:"_code,omitempty" json:"_code,omitempty"`
+	ValueCode            *string           `bson:"valueCode,omitempty" json:"valueCode,omitempty"`
+	ValueCodeElement     *PrimitiveElement `bson:"_valueCode,omitempty" json:"_valueCode,omitempty"`
+	ValueCoding          *Coding           `bson:"valueCoding,omitempty" json:"valueCoding,omitempty"`
+	ValueString          *string           `bson:"valueString,omitempty" json:"valueString,omitempty"`
+	ValueStringElement   *PrimitiveElement `bson:"_valueString,omitempty" json:"_valueString,omitempty"`
+	ValueInteger         *int              `bson:"valueInteger,omitempty" json:"valueInteger,omitempty"`
+	ValueIntegerElement  *PrimitiveElement `bson:"_valueInteger,omitempty" json:"_valueInteger,omitempty"`
+	ValueBoolean         *bool             `bson:"valueBoolean,omitempty" json:"valueBoolean,omitempty"`
+	ValueBooleanElement  *PrimitiveElement `bson:"_valueBoolean,omitempty" json:"_valueBoolean,omitempty"`
+	ValueDateTime        *string           `bson:"valueDateTime,omitempty" json:"valueDateTime,omitempty"`
+	ValueDateTimeElement *PrimitiveElement `bson:"_valueDateTime,omitempty" json:"_valueDateTime,omitempty"`
+	ValueDecimal         *json.Number      `bson:"valueDecimal,omitempty" json:"valueDecimal,omitempty"`
+	ValueDecimalElement  *PrimitiveElement `bson:"_valueDecimal,omitempty" json:"_valueDecimal,omitempty"`
 }
 type OtherCodeSystem CodeSystem
 
