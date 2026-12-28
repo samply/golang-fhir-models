@@ -64,10 +64,14 @@ func generateValueSet(resources ResourceMap, valueSet fhir.ValueSet) (*jen.File,
 	file.Func().
 		Params(jen.Id("code").Op("*").Id(*valueSet.Name)).
 		Id("UnmarshalJSON").
-		Params(jen.Id("json").Op("[]").Byte()).
+		Params(jen.Id("data").Op("[]").Byte()).
 		Error().
 		Block(
-			jen.Id("s").Op(":=").Qual("strings", "Trim").Call(jen.String().Call(jen.Id("json")), jen.Lit(`"`)),
+			jen.Var().Id("s").String(),
+			jen.If(
+				jen.Err().Op(":=").Qual("encoding/json", "Unmarshal").Call(jen.Id("data"), jen.Op("&").Id("s")),
+				jen.Err().Op("!=").Nil(),
+			).Block(jen.Return(jen.Err())),
 			jen.Switch(jen.Id("s")).BlockFunc(unmarshalRoot(*valueSet.Name, codeSystem.Concept)),
 			jen.Return(jen.Nil()),
 		)
